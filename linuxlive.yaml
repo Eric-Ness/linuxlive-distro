@@ -4,7 +4,7 @@
 schema_version: 1
 name: My Distro          # up to 40 characters; shown in the boot menu and About screen
 version: "0.1"           # keep the quotes
-base: ubuntu             # ubuntu or fedora
+base: ubuntu             # ubuntu, fedora or debian
 desktop: cinnamon        # gnome, kde or cinnamon
 apps:                    # from Flathub; app ids: https://docs.linuxlive.com/spec/catalog/
   - firefox
