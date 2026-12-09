@@ -1,7 +1,7 @@
 # Make your own Linux distro
 
 This template builds a live Linux distro from one short file,
-[`linuxlive.yaml`](linuxlive.yaml). Pick Ubuntu or Fedora, a desktop, some
+[`linuxlive.yaml`](linuxlive.yaml). Pick Ubuntu, Fedora or Debian, a desktop, some
 apps and your own wallpaper and logo. GitHub Actions then builds an ISO that
 boots from a USB stick or in a virtual machine, on BIOS and UEFI PCs with
 Secure Boot on. Each build is booted five ways and checked before you
@@ -41,7 +41,7 @@ branding:
   accent_color: "#c2185b"
 ```
 
-- `base`: `ubuntu` (Ubuntu 26.04 LTS) or `fedora` (Fedora 44).
+- `base`: `ubuntu` (Ubuntu 26.04 LTS), `fedora` (Fedora 44) or `debian` (Debian 13).
 - `desktop`: `gnome`, `kde` or `cinnamon`.
 - `apps`: any of the 20 apps in the
   [catalog](https://docs.linuxlive.com/spec/catalog/#apps),
@@ -67,7 +67,8 @@ Replace the two images in [`assets/`](assets), keeping their names. In the
 ## 4. Build it
 
 Commit your changes to `main`. That starts a build. Watch it in the
-**Actions** tab, where it takes about 20 minutes for Ubuntu and 40 for Fedora.
+**Actions** tab, where it takes about 20 minutes for Ubuntu or Debian and 40
+for Fedora.
 To build again without changing anything, choose **Actions** → **build** →
 **Run workflow**.
 
@@ -107,9 +108,10 @@ with a link to your run.
 
 - The ISO runs live (nothing is saved when you shut down) and can install
   itself: the "Install" desktop icon or boot-menu entry erases one whole disk
-  and installs your distro. Fedora-based distros install from the system
-  image each build publishes to this repository's packages, so installing
-  them needs the internet, and installed systems update from it. See
+  and installs your distro. Ubuntu- and Debian-based distros install from
+  the ISO itself and update with apt. Fedora-based distros install from the
+  system image each build publishes to this repository's packages, so
+  installing them needs the internet, and installed systems update from it. See
   [Known limits](https://docs.linuxlive.com/help/known-limits/).
 - Your spec can also add packages, files, your own scripts (run while the
   image is built, at an installed computer's first start, or at each user's
@@ -117,8 +119,8 @@ with a link to your run.
   `files/`; see
   [Extras](https://docs.linuxlive.com/workshop/extras/) and the
   [spec reference](https://docs.linuxlive.com/spec/reference/#packages).
-- Builds use [linuxlive](https://github.com/Eric-Ness/linuxlive) v0.9.7. To
-  move to a newer release, change `@v0.9.7` in
+- Builds use [linuxlive](https://github.com/Eric-Ness/linuxlive) v0.10.0. To
+  move to a newer release, change `@v0.10.0` in
   [`.github/workflows/build.yml`](.github/workflows/build.yml).
 - This template is under the MIT No Attribution licence, so your distro's
   files are yours to license however you like. linuxlive itself is GPL-3.0.
